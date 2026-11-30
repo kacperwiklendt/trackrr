@@ -53,3 +53,5 @@ body[data-page=progress] .hero{background:linear-gradient(120deg,#253a5c,#587ca8
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}button:active{transform:none}}
 
 .saveError{padding:16px;border:1px solid #df916b;border-radius:12px;background:#a3552222;color:var(--link);font-size:15px}
+
+.growthGraph{stroke:none}.graphNode .nodeHalo{stroke:none}.graphNode:focus .nodeHalo,.graphNode.selected .nodeHalo{stroke:#d9c6f5}.graphNode text:not(.nodeLabel){stroke:none}

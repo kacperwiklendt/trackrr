@@ -28,3 +28,7 @@ assert.equal(m.validateBackup({version:3,tasks:[],rests:[],capacity:'<img onerro
 assert.equal(m.validateBackup({version:3,tasks:[{...base,quickStep:'bad'}],rests:[]}),false);
 assert.equal(m.dayNumber('2026-03-30')-m.dayNumber('2026-03-28'),2,'calendar arithmetic independent of DST');
 console.log('History, rest, limits, schedules, migration, relations, outcomes and input validation passed');
+const overdue={...base,kind:'task',date:'2026-11-20',logs:{'2026-11-24':{value:2}}};assert.equal(m.due(overdue,'2026-11-24'),true,'completed overdue task appears on actual completion date');assert.deepEqual(m.weeklyResult([overdue],m.parse(day)),{done:1,total:1,pct:100});
+assert.deepEqual(m.weeklyResult([{...overdue,date:day}],m.parse(day)),{done:1,total:1,pct:100},'one-off task counts once even when logged later in same week');
+const futureGoal=m.migrateData({version:3,tasks:[{...goal,date:'2026-12-30',target:100,baseline:0,logs:{[day]:{value:50}}}],rests:[]}).tasks[0];const changedGoal=m.preserveHistory(futureGoal,{...futureGoal,target:200},next);assert.equal(m.goalProgress(changedGoal,[changedGoal],day).pct,50,'deadline is not the start of outcome history');assert.equal(m.goalProgress(changedGoal,[changedGoal],next).pct,25);
+console.log('Overdue completion and outcome history regressions passed');

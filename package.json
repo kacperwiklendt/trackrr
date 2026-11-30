@@ -1,6 +1,6 @@
 {
   "name": "trackrr",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "private": true,
   "description": "Offline-first weekly planner and goal tracker",
   "scripts": {

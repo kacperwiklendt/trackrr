@@ -19,7 +19,7 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 ### Verification and limits
 
-Run `npm test` and `npm run build`. Regression coverage includes history preservation, rest/weekly quotas, range/maximum targets, custom/monthly recurrence, paused/archived records, descending outcomes, relationship cycles, migration, quota failures, stale-tab conflicts and application boot/rendering. The state integration harness is not a real browser or accessibility audit.
+Run `npm test` and `npm run build`. Regression coverage includes history preservation, rest/weekly quotas, range/maximum targets, custom/monthly recurrence, paused/archived records, descending outcomes, relationship cycles, migration, quota failures, stale-tab conflicts and application boot/rendering. The state integration harness is not a real browser or accessibility audit. Desktop Chromium smoke testing on 30 November 2026 confirmed adding and undoing a linked template, 2D/3D map navigation and rotation, opening goal details, creating an at-most numeric habit, logging zero, and retaining the completion after reload. Temporary test records were removed. Physical-device, screen-reader and offline-upgrade coverage remains pending.
 
 The initial asset budget is approximately **151 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores.
 
@@ -112,7 +112,7 @@ These checks are not a Lighthouse score or a physical-device benchmark. The depl
 - [ ] Switch among four calendar views; navigate months across December/January.
 - [ ] Swipe between Calendar and My day; scroll the weekly board without changing workspace.
 - [ ] Verify left drawer, Escape dismissal and keyboard focus return.
-- [ ] Long-press UI text: no selection; editing and selecting text still work inside inputs.
+- [ ] Select interface text and confirm editable fields retain normal selection behavior.
 - [ ] Verify all themes, language switching, reduced motion and 320px viewport.
 - [ ] Check CSV/JSON export and restore with personal data excluded from the repository.
 - [ ] Load once online, add to Home Screen, then test launch and edits in airplane mode.
