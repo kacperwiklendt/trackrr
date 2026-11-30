@@ -6,6 +6,25 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 > This repository includes a working **GitHub Pages portfolio edition**. It runs without sign-in and keeps each visitor's data in their own browser. The separately hosted private edition adds authenticated cloud backup. GitHub Pages does not run that backend.
 
+## Trackrr 5 — connected planning
+
+- Separate tasks, habits, projects and measurable outcomes. Parent links, supporting goals and task dependencies connect the plan; relationships cannot form cycles.
+- My day includes overdue tasks, the next three unblocked priorities, a time budget, quick capture, numeric increments, postponing and a 25-minute focus timer.
+- Habits support minimum, maximum and range targets, selected weekdays, monthly recurrence, flexible weekly counts, pauses and archiving.
+- Goal measurements stay separate from activity counts. Projects aggregate tasks/subprojects. Historical entries retain their original target; rest days are consistently excluded unless work was completed.
+- Growth map offers 2D and interactive 3D projection, local neighborhoods, relationship labels, a date filter for measurements, keyboard controls and a matching accessible list. It loads on demand and runs no continuous animation. The date filter changes measurements, not historical relationship structure.
+- Weekly reflection, portfolio/learning/movement starters, compressed photos, one-step undo and up to seven daily recovery snapshots in IndexedDB.
+- Primary saves remain atomic localStorage writes. Failed writes roll back to the last saved state and show an error; stale tabs cannot silently overwrite a newer local record. Recovery snapshots stay on this device. Export JSON for an independent backup.
+- Existing version-3 backups migrate without deleting records. New interface copy is Polish/English; existing additional languages remain available, with English fallback for new features.
+
+### Verification and limits
+
+Run `npm test` and `npm run build`. Regression coverage includes history preservation, rest/weekly quotas, range/maximum targets, custom/monthly recurrence, paused/archived records, descending outcomes, relationship cycles, migration, quota failures, stale-tab conflicts and application boot/rendering. The state integration harness is not a real browser or accessibility audit.
+
+The initial asset budget is approximately **151 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores.
+
+This release continues the browser-local GitHub Pages edition. Cross-device sync, background push, native widgets and health integrations are not enabled. The focus timer is a foreground aid; it does not promise closed-app notifications. Calendar reminders are downloadable ICS files. Automatic snapshots depend on IndexedDB availability and do not survive clearing browser data.
+
 ## Experience
 
 - Four calendar layouts: day, weekly agenda, week board and month.
@@ -57,6 +76,9 @@ The supplied workflow tests the model and backend contract, checks an asset-size
 | --- | --- |
 | `public/model.js` | Date arithmetic, recurrence, completion, weekly aggregation, streaks and backup validation |
 | `public/app.js` | Rendering, delegated events, capture/edit flows, local persistence and sync coordination |
+| `public/features.js` | Connected goals, daily planning, weekly reviews and new feature copy |
+| `public/graph.js` | Lazy 2D/3D graph projection and accessible navigation |
+| `public/vault.js` | Local daily recovery snapshots |
 | `public/i18n.js` | Polish, English, Spanish, German, Simplified Chinese, Italian and French UI dictionaries |
 | `public/style.css` | Responsive layouts, design themes, progressive disclosure and reduced-motion variants |
 | `public/sw.js` | Versioned, same-origin app-shell cache; API requests are never cached |
@@ -78,7 +100,7 @@ The private hosted edition is deployed on an authenticated Sites gateway. The ga
 - One local variable font. Hero backgrounds are CSS, not downloaded photographs.
 - Synthesised feedback uses one lazily created audio context and short, disconnected oscillator nodes.
 - Delegated interaction handling; monthly cells limit visible previews to three goals.
-- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **136 KiB** by this method.
+- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **151 KiB** by this method.
 - Model tests exercise recurrence, weekly caps, rest-protected streaks, legacy completion and backup validation.
 - Backend contract tests exercise missing identity, user isolation, malformed data, stale revision conflicts and previous-snapshot retention using an in-memory R2 substitute.
 
@@ -99,7 +121,7 @@ These checks are not a Lighthouse score or a physical-device benchmark. The depl
 
 ## Scope and tradeoffs
 
-Browser storage can be cleared and has a quota; export a backup periodically, especially when attaching photos. Portfolio data does not sync between devices. Native iOS widgets, background push and automatic geofencing are not implemented. Calendar reminders require importing the exported `.ics` file. The app intentionally suppresses selection in the interface but preserves text selection in editable controls.
+Browser storage can be cleared and has a quota; export a backup periodically, especially when attaching photos. Portfolio data does not sync between devices. Native iOS widgets, background push and automatic geofencing are not implemented. Calendar reminders require importing the exported `.ics` file. The interface permits text selection and honors reduced-motion preferences.
 
 ## Portfolio presentation
 
