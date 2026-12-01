@@ -29,7 +29,7 @@ function renderChrome(){
  document.querySelector('nav').innerHTML=[1,0,2,3].map(i=>`<button data-tab="${i}" class="${tab===i?'active':''}" ${tab===i?'aria-current="page"':''}>${icon(icons[i])}<span>${tr(names[i])}</span>${i===1?`<small>${activeItems().filter(t=>availableToday(t,dayKey())&&!complete(t,dayKey())).length}</small>`:''}</button>`).join('');
  $('add').innerHTML=icon('plus')+tr('new');$('menu').innerHTML=icon('settings')+`<span>${tr('settings')}</span>`;
  document.querySelector('.skipLink').textContent=ui('Przejdź do treści','Skip to content');$('workspaceLabel').textContent=ui('Twoja przestrzeń','Your workspace');$('breadcrumb').textContent=tr(names[tab]);
- $('commandOpen').innerHTML=icon('search')+`<span>${ui('Szukaj lub przejdź do…','Search or jump to…')}</span><kbd>Ctrl / ⌘ K</kbd>`;
+ $('commandOpen').setAttribute('aria-label',ui('Szukaj w Trackrr','Search Trackrr'));$('commandOpen').innerHTML=icon('search')+`<span>${ui('Szukaj lub przejdź do…','Search or jump to…')}</span><kbd>Ctrl / ⌘ K</kbd>`;
  $('themeToggle').innerHTML=icon(document.documentElement.dataset.active==='dark'?'sun':'moon');$('themeToggle').setAttribute('aria-label',ui('Zmień jasny / ciemny motyw','Toggle light / dark theme'));
  $('localLabel').textContent=ui('Twoje tempo. Twój postęp.','Your pace. Your progress.');
  $('subtitle').textContent=[ui('Zrób miejsce na to, co ważne.','Make room for what matters.'),ui('Małe kroki. Duże możliwości.','Small steps. Big possibilities.'),ui('Połącz codzienne kroki z większym celem.','Connect daily steps to a bigger goal.'),ui('Zobacz, jak daleko już jesteś.','See how far you have come.')][tab];

@@ -1,4 +1,4 @@
-const CACHE='goal-trackr-v6.0.0';
+const CACHE='goal-trackr-v6.0.1';
 const CORE=['/','/index.html','/app.js','/features.js','/design.js','/vault.js','/graph.js','/model.js','/i18n.js','/style.css','/trackrr-icon.png','/public-sans.ttf','/manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('goal-trackr-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
