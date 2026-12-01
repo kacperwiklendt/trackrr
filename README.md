@@ -6,7 +6,15 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 > This repository includes a working **GitHub Pages portfolio edition**. It runs without sign-in and keeps each visitor's data in their own browser. The separately hosted private edition adds authenticated cloud backup. GitHub Pages does not run that backend.
 
-## Trackrr 5 — connected planning
+## Trackrr 6 — a calmer workspace
+
+- Redesigned desktop sidebar and mobile bottom navigation, with a unified light/dark palette and original SVG icons.
+- Daily task queue alongside progress, a 25-minute focus session and a goal spotlight. Time budget and rest controls sit in an expandable panel.
+- Command search across live tasks, goals and views: **Ctrl/Command K**, **/**, arrow keys and Enter. **N** creates an item outside text fields and dialogs.
+- Brief view/dialog transitions and completion feedback respect reduced-motion preferences.
+- [Design research, ranked references and implementation choices](docs/DESIGN.md).
+
+### Connected planning
 
 - Separate tasks, habits, projects and measurable outcomes. Parent links, supporting goals and task dependencies connect the plan; relationships cannot form cycles.
 - My day includes overdue tasks, the next three unblocked priorities, a time budget, quick capture, numeric increments, postponing and a 25-minute focus timer.
@@ -21,7 +29,7 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 Run `npm test` and `npm run build`. Regression coverage includes history preservation, rest/weekly quotas, range/maximum targets, custom/monthly recurrence, paused/archived records, descending outcomes, relationship cycles, migration, quota failures, stale-tab conflicts and application boot/rendering. The state integration harness is not a real browser or accessibility audit. Desktop Chromium smoke testing on 30 November 2026 confirmed adding and undoing a linked template, 2D/3D map navigation and rotation, opening goal details, creating an at-most numeric habit, logging zero, and retaining the completion after reload. Temporary test records were removed. Physical-device, screen-reader and offline-upgrade coverage remains pending.
 
-The initial asset budget is approximately **151 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores. Published script/style URLs carry a release version; online service-worker requests bypass the HTTP cache, while an atomic app-shell cache supports offline fallback.
+The initial asset budget is approximately **156 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores. Published script/style URLs carry a release version; online service-worker requests bypass the HTTP cache, while an atomic app-shell cache supports offline fallback.
 
 This release continues the browser-local GitHub Pages edition. Cross-device sync, background push, native widgets and health integrations are not enabled. The focus timer is a foreground aid; it does not promise closed-app notifications. Calendar reminders are downloadable ICS files. Automatic snapshots depend on IndexedDB availability and do not survive clearing browser data.
 
@@ -30,7 +38,7 @@ This release continues the browser-local GitHub Pages edition. Cross-device sync
 - Four calendar layouts: day, weekly agenda, week board and month.
 - Quick task capture: name, optional date and time; advanced fields progressively disclosed.
 - Different workspaces for Calendar, My day, Goals and Progress.
-- Left-side settings drawer, light/dark/system themes, seven UI languages.
+- Settings drawer, light/dark/system themes, seven UI languages.
 - Checkbox, numeric and percentage goals; daily, weekday, alternate-day and weekly-count schedules.
 - Milestones, notes, progress photos, 8-week charts, 12-week consistency heatmap and rest days.
 - Local persistence and offline app shell after the first successful online load.
@@ -77,6 +85,7 @@ The supplied workflow tests the model and backend contract, checks an asset-size
 | `public/model.js` | Date arithmetic, recurrence, completion, weekly aggregation, streaks and backup validation |
 | `public/app.js` | Rendering, delegated events, capture/edit flows, local persistence and sync coordination |
 | `public/features.js` | Connected goals, daily planning, weekly reviews and new feature copy |
+| `public/design.js` | Interface primitives, command search, keyboard shortcuts and restrained feedback |
 | `public/graph.js` | Lazy 2D/3D graph projection and accessible navigation |
 | `public/vault.js` | Local daily recovery snapshots |
 | `public/i18n.js` | Polish, English, Spanish, German, Simplified Chinese, Italian and French UI dictionaries |
@@ -100,7 +109,7 @@ The private hosted edition is deployed on an authenticated Sites gateway. The ga
 - One local variable font. Hero backgrounds are CSS, not downloaded photographs.
 - Synthesised feedback uses one lazily created audio context and short, disconnected oscillator nodes.
 - Delegated interaction handling; monthly cells limit visible previews to three goals.
-- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **151 KiB** by this method.
+- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **156 KiB** by this method.
 - Model tests exercise recurrence, weekly caps, rest-protected streaks, legacy completion and backup validation.
 - Backend contract tests exercise missing identity, user isolation, malformed data, stale revision conflicts and previous-snapshot retention using an in-memory R2 substitute.
 

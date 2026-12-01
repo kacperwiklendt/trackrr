@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 const version=JSON.parse(fs.readFileSync('package.json','utf8')).version;
 const out='pages';fs.mkdirSync(out,{recursive:true});
-const files=['index.html','app.js','features.js','vault.js','graph.js','model.js','i18n.js','style.css','trackrr-icon.png','trackrr-icon.svg','public-sans.ttf','Public-Sans-OFL.txt','manifest.webmanifest','sw.js'];
+const files=['index.html','app.js','features.js','design.js','vault.js','graph.js','model.js','i18n.js','style.css','trackrr-icon.png','trackrr-icon.svg','public-sans.ttf','Public-Sans-OFL.txt','manifest.webmanifest','sw.js'];
 for(const file of files)fs.copyFileSync('public/'+file,out+'/'+file);
 let html=fs.readFileSync(out+'/index.html','utf8').replace('<html lang="pl">','<html lang="en" data-storage="local">');html=html.replace(/(src|href)="([^"?]+\.(?:js|css))"/g,(_,attr,file)=>`${attr}="${file}?v=${version}"`);fs.writeFileSync(out+'/index.html',html);
 let features=fs.readFileSync(out+'/features.js','utf8').replace("import('./graph.js')",`import('./graph.js?v=${version}')`);fs.writeFileSync(out+'/features.js',features);
