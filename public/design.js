@@ -39,7 +39,7 @@ function renderChrome(){
  $('desktopSwitch').innerHTML=undoState?`<button data-action="undoLast">${icon('undo')}${tr('undoLast')}</button>`:'';
  document.querySelector('nav').setAttribute('aria-label',ui('Nawigacja główna','Main navigation'));
  const page=tab+':'+(tab===3?progressView:'');
- if(lastPage!==page){if(lastPage&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('content').animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});lastPage=page}
+ if(lastPage!==page){document.querySelector('main').scrollTop=0;if(lastPage&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('content').animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});lastPage=page}
 }
 function commandMatches(q){
  const term=q.trim().toLocaleLowerCase();
@@ -64,7 +64,7 @@ function setCommandIndex(i){paletteIndex=Math.max(0,Math.min(paletteItems.length
 function runCommand(i){const c=paletteItems[i];if(c){$('commandDialog').close();c.run()}}
 function openCommands(){
  if(document.querySelector('dialog[open]'))return;
- $('commandTitle').textContent=ui('Szukaj w Trackrr','Search Trackrr');$('commandInput').placeholder=ui('Szukaj zadań, celów i widoków…','Search tasks, goals and views…');$('commandInput').setAttribute('aria-label',ui('Szukaj poleceń i zadań','Search commands and tasks'));$('commandHelp').textContent=ui('↑ ↓ wybierz · Enter otwórz · Esc zamknij','↑ ↓ navigate · Enter open · Esc close');$('commandClose').setAttribute('aria-label',tr('cancel'));$('commandInput').value='';$('commandDialog').showModal();paintCommands();$('commandInput').focus();
+ $('commandTitle').textContent=ui('Szukaj w Trackrr','Search Trackrr');$('commandInput').placeholder=ui('Szukaj zadań, celów i widoków…','Search tasks, goals and views…');$('commandInput').setAttribute('aria-label',ui('Szukaj poleceń i zadań','Search commands and tasks'));$('commandHelp').textContent=ui('↑ ↓ wybierz · Enter otwórz · Esc zamknij','↑ ↓ navigate · Enter open · Esc close');$('commandClose').setAttribute('aria-label',tr('cancel'));$('commandInput').value='';presentDialog($('commandDialog'));paintCommands();$('commandInput').focus();
 }
 function designEvents(){
  $('commandOpen').addEventListener('click',openCommands);

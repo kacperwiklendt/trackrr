@@ -6,6 +6,16 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 > This repository includes a working **GitHub Pages portfolio edition**. It runs without sign-in and keeps each visitor's data in their own browser. The separately hosted private edition adds authenticated cloud backup. GitHub Pages does not run that backend.
 
+## Trackrr 7 — mobile behavior and iOS groundwork
+
+- One scrolling workspace; all dialogs lock the background and contain their own scroll. Closing a dialog restores the workspace position.
+- Mobile text selection/callouts and visible scrollbars are suppressed outside editable fields. The viewport and touch handling request fixed-scale app interaction; browser accessibility policies may still override page zoom restrictions.
+- Right-edge swipe opens Settings; a rightward swipe inside the drawer closes it. Vertical movement remains scrolling. Pointer focus no longer leaves the Settings button highlighted.
+- Iris, Classic, Forest, Midnight and Ember art directions, each with a matching icon and light/dark/system appearance. Classic restores the previous color atmosphere and gradient workspace headers.
+- Estimated task duration, daily capacity and focus-session length accept minutes or fractional hours. Stored estimates remain minutes and existing records are preserved.
+- The decorative profile circle has been removed.
+- [Native iOS project and release instructions](native/README.md): bundled offline assets, native exports/haptics and alternate app icons. This is not an App Store/TestFlight release; signing and device testing remain required.
+
 ## Trackrr 6 — a calmer workspace
 
 - Redesigned desktop sidebar and mobile bottom navigation, with a unified light/dark palette and original SVG icons.
@@ -29,7 +39,7 @@ A calm, touch-first weekly planner and goal tracker. Built with vanilla JavaScri
 
 Run `npm test` and `npm run build`. Regression coverage includes history preservation, rest/weekly quotas, range/maximum targets, custom/monthly recurrence, paused/archived records, descending outcomes, relationship cycles, migration, quota failures, stale-tab conflicts and application boot/rendering. The state integration harness is not a real browser or accessibility audit. Desktop Chromium smoke testing on 30 November 2026 confirmed adding and undoing a linked template, 2D/3D map navigation and rotation, opening goal details, creating an at-most numeric habit, logging zero, and retaining the completion after reload. Temporary test records were removed. On 1 December 2026, the redesigned interface was checked in desktop Chromium: command search opened an existing item, Ctrl+K navigated to Calendar, templates and goal cards rendered, the 3D map rotated, light/dark themes switched, quick capture and completion worked, undo restored prior records, and reload retained the restored data. Browser zoom at 200% and 400% triggered the narrow layout; the daily workspace had no horizontal overflow at 337 CSS pixels. A mobile search-button accessible label was corrected after this check. Physical-device, screen-reader and offline-upgrade coverage remains pending.
 
-The initial asset budget is approximately **156 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores. Published script/style URLs carry a release version; online service-worker requests bypass the HTTP cache, while an atomic app-shell cache supports offline fallback.
+The initial asset budget is approximately **176 KiB** (gzipped text plus raw font/icon); the graph module has a separate 30 kB gzip ceiling. These are size measurements, not Lighthouse or device-performance scores. Published script/style URLs carry a release version; online service-worker requests bypass the HTTP cache, while an atomic app-shell cache supports offline fallback.
 
 This release continues the browser-local GitHub Pages edition. Cross-device sync, background push, native widgets and health integrations are not enabled. The focus timer is a foreground aid; it does not promise closed-app notifications. Calendar reminders are downloadable ICS files. Automatic snapshots depend on IndexedDB availability and do not survive clearing browser data.
 
@@ -109,7 +119,7 @@ The private hosted edition is deployed on an authenticated Sites gateway. The ga
 - One local variable font. Hero backgrounds are CSS, not downloaded photographs.
 - Synthesised feedback uses one lazily created audio context and short, disconnected oscillator nodes.
 - Delegated interaction handling; monthly cells limit visible previews to three goals.
-- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **156 KiB** by this method.
+- CI enforces a 250,000-byte initial asset budget (gzipped HTML/CSS/JS plus raw font/icon). The current build measures approximately **176 KiB** by this method.
 - Model tests exercise recurrence, weekly caps, rest-protected streaks, legacy completion and backup validation.
 - Backend contract tests exercise missing identity, user isolation, malformed data, stale revision conflicts and previous-snapshot retention using an in-memory R2 substitute.
 

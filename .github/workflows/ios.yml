@@ -1,0 +1,35 @@
+name: Build iOS simulator app
+on:
+  push:
+    branches: [main]
+    paths: ['native/**', 'public/**', 'scripts/build-native.mjs', 'scripts/generate-icons.mjs', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - run: npm ci --prefix native
+      - run: node scripts/generate-icons.mjs
+      - run: npm run sync:ios --prefix native
+      - name: Compile the bundled iOS app without signing
+        run: >-
+          xcodebuild -project native/ios/App/App.xcodeproj -scheme App
+          -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath native/ios/DerivedData CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trackrr-iOS-Simulator
+          path: native/ios/DerivedData/Build/Products/Debug-iphonesimulator/App.app
+          retention-days: 7

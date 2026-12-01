@@ -4,3 +4,8 @@ pages/
 !.env.example
 .DS_Store
 *.log
+
+native/www/
+native/ios/App/App/Assets.xcassets/*/icon.png
+native/ios/App/App/Assets.xcassets/Splash.imageset/*.png
+native/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png

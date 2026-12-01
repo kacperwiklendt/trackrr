@@ -1,0 +1,7 @@
+{
+  "appId": "com.kacperwiklendt.trackrr",
+  "appName": "Trackrr",
+  "webDir": "www",
+  "backgroundColor": "#121315",
+  "ios": {"contentInset":"never", "scrollEnabled":false, "zoomEnabled":false, "allowsLinkPreview":false, "preferredContentMode":"mobile"}
+}
